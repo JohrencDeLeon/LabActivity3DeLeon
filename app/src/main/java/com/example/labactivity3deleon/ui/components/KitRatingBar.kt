@@ -1,0 +1,30 @@
+package com.example.labactivity3deleon.ui.components
+
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.StarOutline
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+@Composable
+fun KitRatingBar(
+    rating: Int,
+    onRatingChange: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
+        for (index in 1..5) {
+            IconButton(onClick = { onRatingChange(index) }) {
+                Icon(
+                    imageVector = if (index <= rating) Icons.Filled.Star else Icons.Outlined.StarOutline,
+                    contentDescription = "Rate $index",
+                    tint = MaterialTheme.colorScheme.tertiary
+                )
+            }
+        }
+    }
+}
